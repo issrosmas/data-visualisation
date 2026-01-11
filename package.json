@@ -1,0 +1,15 @@
+{
+  "name": "medical-charges-dashboard",
+  "version": "1.0.0",
+  "description": "Premium Medical Charges Data Visualisation Dashboard",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}

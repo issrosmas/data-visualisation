@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Charges Insights | Premium Health Dashboard</title>
+    <meta name="description"
+        content="Explore personal medical costs through an interactive dashboard visualizing age, BMI, smoking status, and regional data.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Sidebar/Filters -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="icon">⚕️</span>
+                <h1>MedInsight</h1>
+            </div>
+
+            <div class="filter-section">
+                <h3>Global Filters</h3>
+
+                <div class="filter-group">
+                    <label>Age Range</label>
+                    <div class="range-inputs">
+                        <span id="age-val">18 - 64</span>
+                        <input type="range" id="age-min" min="18" max="64" value="18">
+                        <input type="range" id="age-max" min="18" max="64" value="64">
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label>BMI Range</label>
+                    <div class="range-inputs">
+                        <span id="bmi-val">15 - 55</span>
+                        <input type="range" id="bmi-min" min="15" max="55" value="15">
+                        <input type="range" id="bmi-max" min="15" max="55" value="55">
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label>Smoking Status</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" checked value="yes" class="filter-smoker">
+                            <span class="checkmark"></span> Smoker
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" checked value="no" class="filter-smoker">
+                            <span class="checkmark"></span> Non-Smoker
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label>Region</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-container">
+                            <input type="checkbox" checked value="northeast" class="filter-region">
+                            <span class="checkmark"></span> Northeast
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" checked value="northwest" class="filter-region">
+                            <span class="checkmark"></span> Northwest
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" checked value="southeast" class="filter-region">
+                            <span class="checkmark"></span> Southeast
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" checked value="southwest" class="filter-region">
+                            <span class="checkmark"></span> Southwest
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label>Gender</label>
+                    <div class="radio-group">
+                        <label class="radio-container">
+                            <input type="radio" name="sex" value="all" checked>
+                            <span class="radio-mark"></span> All
+                        </label>
+                        <label class="radio-container">
+                            <input type="radio" name="sex" value="male">
+                            <span class="radio-mark"></span> Male
+                        </label>
+                        <label class="radio-container">
+                            <input type="radio" name="sex" value="female">
+                            <span class="radio-mark"></span> Female
+                        </label>
+                    </div>
+                </div>
+
+                <button id="reset-filters" class="btn-reset">Reset All Filters</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header Section: Key Metrics -->
+            <header class="header-metrics">
+                <div class="kpi-card glass" id="total-beneficiaries-card">
+                    <div class="kpi-icon teal-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                        </svg>
+                    </div>
+                    <div class="kpi-info">
+                        <p class="kpi-label">Total Beneficiaries</p>
+                        <h2 class="kpi-value" id="total-beneficiaries">--</h2>
+                    </div>
+                </div>
+
+                <div class="kpi-card glass" id="avg-charge-card">
+                    <div class="kpi-icon purple-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 6v12m-3-2.818l.214.074a6.751 6.751 0 007.033-2.31c.362-.451.644-.947.854-1.467h.001a1.125 1.125 0 00-1.1-1.417H9.5a.75.75 0 010-1.5h8.552a1.125 1.125 0 001.1-1.417 6.75 6.75 0 00-7.033-2.31L9 6.273" />
+                        </svg>
+                    </div>
+                    <div class="kpi-info">
+                        <p class="kpi-label">Avg. Medical Charge</p>
+                        <h2 class="kpi-value" id="avg-charge">--</h2>
+                    </div>
+                </div>
+
+                <div class="kpi-card glass" id="avg-bmi-card">
+                    <div class="kpi-icon amber-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M4.755 10.046a7.5 7.5 0 0114.49 0m-14.49 0a12.002 12.002 0 0114.49 0M4.755 10.046h14.49m-14.49 4.912a7.502 7.502 0 0114.49 0m-14.49 0a12.001 12.001 0 0114.49 0M4.755 14.958h14.49" />
+                        </svg>
+                    </div>
+                    <div class="kpi-info">
+                        <p class="kpi-label">Avg. BMI</p>
+                        <h2 class="kpi-value" id="avg-bmi">--</h2>
+                    </div>
+                </div>
+
+                <div class="kpi-card glass" id="smoking-rate-card">
+                    <div class="kpi-icon rose-bg">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" />
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1.001A3.75 3.75 0 0012 18z" />
+                        </svg>
+                    </div>
+                    <div class="kpi-info">
+                        <p class="kpi-label">Smoking Rate</p>
+                        <h2 class="kpi-value" id="smoking-rate">--</h2>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Charts Container -->
+            <section class="dashboard-grid">
+                <div class="chart-container glass" id="histogram-charges">
+                    <div class="chart-header">
+                        <h3>Charges Distribution</h3>
+                    </div>
+                    <div class="chart-wrapper"></div>
+                </div>
+
+                <div class="chart-container glass" id="bar-smoking">
+                    <div class="chart-header">
+                        <h3>Smoking Impact by Age Group</h3>
+                    </div>
+                    <div class="chart-wrapper"></div>
+                </div>
+
+                <div class="chart-container glass" id="scatter-bmi">
+                    <div class="chart-header">
+                        <h3>BMI vs. Medical Charges</h3>
+                    </div>
+                    <div class="chart-wrapper"></div>
+                </div>
+
+                <div class="chart-container glass" id="bar-regional">
+                    <div class="chart-header">
+                        <h3>Regional Average Costs</h3>
+                    </div>
+                    <div class="chart-wrapper"></div>
+                </div>
+
+                <div class="chart-container glass full-width" id="line-age">
+                    <div class="chart-header">
+                        <h3>Charge Trends by Age</h3>
+                    </div>
+                    <div class="chart-wrapper"></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
